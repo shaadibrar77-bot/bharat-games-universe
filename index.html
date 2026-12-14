@@ -1,810 +1,943 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0d10">
-  <meta name="description" content="B.G.U Studios — Bharat Games Universe Studios. Independent Roblox game development, creative projects and community.">
-  <title>B.G.U Studios | Bharat Games Universe</title>
-  <style>
-    :root {
-      --bg: #090b10;
-      --surface: #11151d;
-      --surface-2: #171d28;
-      --line: rgba(255,255,255,.09);
-      --text: #f5f7fb;
-      --muted: #a8b0bf;
-      --orange: #ff9933;
-      --white: #f7f7f7;
-      --green: #138808;
-      --blue: #6aa9ff;
-      --radius: 20px;
-      --shadow: 0 18px 55px rgba(0,0,0,.35);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 12% 0%, rgba(255,153,51,.13), transparent 30rem),
-        radial-gradient(circle at 90% 20%, rgba(19,136,8,.10), transparent 28rem),
-        var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    button, a { font: inherit; }
-    a { color: inherit; text-decoration: none; }
-    button { cursor: pointer; }
-    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(9,11,16,.82); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .3px; }
-    .brand-mark {
-      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
-      color: #101010; font-weight: 1000; font-size: 17px;
-      background: linear-gradient(145deg, var(--orange) 0 33%, #fff 33% 66%, var(--green) 66%);
-      box-shadow: 0 5px 22px rgba(255,153,51,.2);
-    }
-    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 2px; font-weight: 700; }
-    .nav-links { display: flex; align-items: center; gap: 5px; }
-    .nav-links button {
-      color: var(--muted); background: transparent; border: 0; border-radius: 10px;
-      padding: 10px 13px; font-size: 13px; font-weight: 700; transition: .2s;
-    }
-    .nav-links button:hover, .nav-links button.active { color: var(--text); background: var(--surface-2); }
-    .nav-cta {
-      border: 1px solid rgba(255,153,51,.45); color: var(--orange) !important;
-    }
-    .menu-toggle {
-      display: none; border: 1px solid var(--line); color: var(--text); background: var(--surface);
-      width: 42px; height: 42px; border-radius: 12px; font-size: 20px;
-    }
-    main { min-height: 70vh; }
-    .page { display: none; padding: 68px 0 84px; animation: appear .35s ease; }
-    .page.active { display: block; }
-    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px; color: var(--orange);
-      text-transform: uppercase; letter-spacing: 2.2px; font-size: 11px; font-weight: 900;
-    }
-    .eyebrow:before { content: ""; width: 23px; height: 2px; background: currentColor; }
-    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.03; letter-spacing: -3px; margin: 20px 0; }
-    h2 { font-size: clamp(29px, 4vw, 42px); line-height: 1.12; letter-spacing: -1.4px; margin: 12px 0 16px; }
-    h3 { font-size: 19px; margin-bottom: 8px; }
-    p { color: var(--muted); }
-    .gradient-text {
-      background: linear-gradient(90deg, var(--orange), #fff 52%, #69d36a);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 45px; align-items: center; }
-    .hero-copy > p { max-width: 650px; font-size: 17px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
-      border-radius: 12px; padding: 13px 19px; border: 1px solid var(--line);
-      font-size: 13px; font-weight: 850; transition: transform .2s, background .2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(100deg, #ff9933, #ffc06e); color: #17110a; border: 0; }
-    .btn-secondary { background: var(--surface); color: var(--text); }
-    .hero-art {
-      min-height: 340px; border: 1px solid var(--line); border-radius: 28px; position: relative;
-      overflow: hidden; display: grid; place-items: center; background:
-      radial-gradient(circle at 50% 45%, rgba(255,153,51,.18), transparent 50%),
-      linear-gradient(145deg, #1a202b, #0e1118); box-shadow: var(--shadow);
-    }
-    .hero-art:before, .hero-art:after {
-      content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid rgba(255,255,255,.09);
-      border-radius: 50%;
-    }
-    .hero-art:after { width: 310px; height: 310px; }
-    .emblem {
-      z-index: 1; width: 170px; height: 170px; border-radius: 38px; transform: rotate(-8deg);
-      display: grid; place-items: center; font-size: 45px; font-weight: 1000; color: #101010;
-      background: linear-gradient(135deg, var(--orange) 0 33%, #fff 33% 66%, var(--green) 66%);
-      box-shadow: 0 20px 60px rgba(0,0,0,.45);
-    }
-    .art-caption { position: absolute; bottom: 22px; color: #d8deea; font-size: 11px; letter-spacing: 3px; font-weight: 900; }
-    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 55px; }
-    .stat, .panel, .game-card, .social-card, .update-card {
-      background: linear-gradient(145deg, rgba(25,31,43,.92), rgba(15,19,27,.95));
-      border: 1px solid var(--line); border-radius: var(--radius);
-    }
-    .stat { padding: 20px; }
-    .stat strong { display: block; font-size: 25px; color: var(--text); }
-    .stat span { color: var(--muted); font-size: 12px; }
-    .section-head { max-width: 720px; margin-bottom: 30px; }
-    .section-head p { max-width: 650px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-    .panel { padding: 25px; }
-    .panel p { font-size: 14px; }
-    .icon-box {
-      width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px;
-      color: var(--orange); background: rgba(255,153,51,.12); margin-bottom: 18px; font-size: 20px;
-    }
-    .tag {
-      display: inline-block; padding: 5px 9px; border-radius: 99px; background: rgba(255,153,51,.12);
-      color: var(--orange); font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
-    }
-    .game-card { overflow: hidden; }
-    .game-cover {
-      min-height: 155px; display: grid; place-items: center; font-size: 35px; font-weight: 1000;
-      letter-spacing: 2px; color: rgba(255,255,255,.9); position: relative; overflow: hidden;
-      background: radial-gradient(circle at 25% 25%, rgba(255,153,51,.4), transparent 40%), linear-gradient(135deg,#242c3b,#10141c);
-    }
-    .game-cover.green { background: radial-gradient(circle at 70% 30%, rgba(19,136,8,.35), transparent 42%), linear-gradient(135deg,#202d29,#10141c); }
-    .game-cover.blue { background: radial-gradient(circle at 60% 25%, rgba(74,144,226,.4), transparent 42%), linear-gradient(135deg,#202b3b,#10141c); }
-    .game-info { padding: 22px; }
-    .game-info p { font-size: 13px; min-height: 62px; }
-    .game-info .tag { margin-bottom: 12px; }
-    .text-link { display: inline-flex; margin-top: 14px; color: var(--orange); font-weight: 800; font-size: 12px; }
-    .about-copy { max-width: 850px; }
-    .about-copy p { margin: 0 0 17px; font-size: 15px; }
-    .social-card { padding: 24px; display: flex; flex-direction: column; min-height: 205px; }
-    .social-card .btn { margin-top: auto; align-self: flex-start; }
-    .social-card p { font-size: 13px; margin-bottom: 22px; }
-    .social-icon { font-size: 28px; margin-bottom: 15px; }
-    .update-card { padding: 22px; }
-    .update-card p { font-size: 13px; }
-    .update-date { color: var(--orange); font-size: 10px; font-weight: 900; letter-spacing: 1.5px; margin-bottom: 8px; }
-    .notice {
-      margin-top: 25px; padding: 17px 20px; border-left: 3px solid var(--orange);
-      border-radius: 0 12px 12px 0; background: rgba(255,153,51,.07); color: #d9deea; font-size: 13px;
-    }
-    footer { border-top: 1px solid var(--line); padding: 28px 0; background: rgba(0,0,0,.15); }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .footer-inner p { font-size: 11px; }
-    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
-    .footer-links button { color: var(--muted); background: none; border: 0; font-size: 11px; }
-    .footer-links button:hover { color: var(--orange); }
-    .mobile-menu { display: none; }
-    @media (max-width: 800px) {
-      .nav-links { display: none; }
-      .menu-toggle { display: block; }
-      .mobile-menu {
-        padding: 8px 20px 18px; border-top: 1px solid var(--line);
-        display: none; flex-direction: column; gap: 5px;
-      }
-      .mobile-menu.open { display: flex; }
-      .mobile-menu button {
-        text-align: left; padding: 11px 13px; border: 0; border-radius: 10px;
-        background: transparent; color: var(--muted); font-weight: 750;
-      }
-      .mobile-menu button:hover { background: var(--surface-2); color: var(--text); }
-      .hero { grid-template-columns: 1fr; }
-      .hero-art { min-height: 270px; }
-      .stats { margin-top: 30px; }
-      .grid-3 { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 560px) {
-      .container { width: min(100% - 30px, 1120px); }
-      .page { padding: 48px 0 65px; }
-      h1 { letter-spacing: -2px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: 1fr; }
-      .stat { padding: 15px 18px; }
-      .hero-art { min-height: 235px; }
-      .emblem { width: 135px; height: 135px; font-size: 36px; border-radius: 30px; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>B.G.U Studios | Bharat Games Universe</title>
+
+<style>
+:root {
+  --bg:#090b10;
+  --panel:#121722;
+  --panel2:#1a2230;
+  --text:#f5f7fb;
+  --muted:#a4adbd;
+  --orange:#ff9933;
+  --green:#138808;
+  --line:rgba(255,255,255,.09);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  line-height:1.6;
+}
+
+button,a {
+  font:inherit;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.container {
+  width:min(1150px,92%);
+  margin:auto;
+}
+
+/* NAVBAR */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(9,11,16,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo-icon {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  color:#111;
+  background:linear-gradient(
+    135deg,
+    #ff9933 0 33%,
+    white 33% 66%,
+    #138808 66%
+  );
+}
+
+.logo small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.nav-links {
+  display:flex;
+  gap:7px;
+}
+
+.nav-links button {
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  padding:10px 13px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:13px;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+  background:var(--panel2);
+  color:white;
+}
+
+.menu {
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:white;
+  padding:10px 14px;
+  border-radius:10px;
+}
+
+.mobile-menu {
+  display:none;
+  padding:10px 4%;
+  background:var(--bg);
+}
+
+.mobile-menu.open {
+  display:grid;
+}
+
+.mobile-menu button {
+  padding:12px;
+  text-align:left;
+  background:none;
+  border:0;
+  color:var(--muted);
+}
+
+/* PAGES */
+
+.page {
+  display:none;
+  padding:75px 0;
+  min-height:75vh;
+}
+
+.page.active {
+  display:block;
+  animation:fade .35s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* TYPOGRAPHY */
+
+.kicker {
+  color:var(--orange);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(43px,7vw,78px);
+  line-height:1.05;
+  margin:20px 0;
+  letter-spacing:-3px;
+}
+
+h2 {
+  font-size:clamp(30px,4vw,45px);
+  margin:12px 0;
+  line-height:1.15;
+}
+
+h3 {
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+p {
+  color:var(--muted);
+}
+
+.gradient {
+  background:linear-gradient(
+    90deg,
+    #ff9933,
+    white,
+    #55c878
+  );
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* HERO */
+
+.hero {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:45px;
+}
+
+.hero p {
+  font-size:17px;
+  max-width:600px;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+.btn {
+  display:inline-block;
+  padding:13px 19px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:bold;
+  border:1px solid var(--line);
+}
+
+.primary {
+  background:var(--orange);
+  color:#111;
+  border:0;
+}
+
+.secondary {
+  background:var(--panel);
+  color:white;
+}
+
+.visual {
+  height:350px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:
+    radial-gradient(circle,#ff993333,transparent 60%),
+    linear-gradient(145deg,#1b2432,#0d1118);
+}
+
+.emblem {
+  width:165px;
+  height:165px;
+  display:grid;
+  place-items:center;
+  border-radius:35px;
+  transform:rotate(-7deg);
+  color:#111;
+  font-size:43px;
+  font-weight:1000;
+  background:linear-gradient(
+    135deg,
+    #ff9933 0 33%,
+    white 33% 66%,
+    #138808 66%
+  );
+  box-shadow:0 20px 60px #0008;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:50px;
+}
+
+.stat,
+.card,
+.game,
+.update,
+.about-box {
+  background:linear-gradient(145deg,#171e2a,#10151e);
+  border:1px solid var(--line);
+  border-radius:17px;
+}
+
+.stat {
+  padding:20px;
+}
+
+.stat strong {
+  display:block;
+  font-size:18px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* SECTIONS */
+
+.section-head {
+  margin-bottom:30px;
+  max-width:700px;
+}
+
+.grid2 {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card {
+  padding:25px;
+}
+
+.card p {
+  font-size:14px;
+}
+
+.icon {
+  font-size:27px;
+  margin-bottom:15px;
+}
+
+.about-box {
+  padding:30px;
+  max-width:950px;
+}
+
+.about-box p {
+  margin-bottom:17px;
+  font-size:15px;
+}
+
+.about-box p:last-child {
+  margin-bottom:0;
+}
+
+/* GAMES */
+
+.game {
+  overflow:hidden;
+}
+
+.cover {
+  height:170px;
+  display:grid;
+  place-items:center;
+  font-size:40px;
+  font-weight:1000;
+  letter-spacing:3px;
+  background:linear-gradient(135deg,#303e55,#141b27);
+}
+
+.cover.green {
+  background:linear-gradient(135deg,#214431,#111b16);
+}
+
+.cover.blue {
+  background:linear-gradient(135deg,#263f62,#121a27);
+}
+
+.game-info {
+  padding:22px;
+}
+
+.tag {
+  display:inline-block;
+  background:#ff993322;
+  color:var(--orange);
+  border-radius:30px;
+  padding:5px 10px;
+  font-size:10px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.game-info p {
+  font-size:13px;
+}
+
+/* UPDATES */
+
+.update {
+  padding:24px;
+}
+
+.date {
+  color:var(--orange);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+/* COMMUNITY */
+
+.social {
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  min-height:220px;
+}
+
+.social p {
+  margin-bottom:22px;
+  font-size:14px;
+}
+
+.social .btn {
+  align-self:flex-start;
+  margin-top:auto;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--line);
+  padding:30px 0;
+  background:#07090d;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-inner p {
+  font-size:11px;
+  margin-top:8px;
+}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.footer-links button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .nav-links {
+    display:none;
+  }
+
+  .menu {
+    display:block;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+  }
+
+  .grid3 {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .visual {
+    height:270px;
+  }
+}
+
+@media(max-width:550px) {
+  .grid2,
+  .grid3,
+  .stats {
+    grid-template-columns:1fr;
+  }
+
+  .page {
+    padding:50px 0;
+  }
+
+  .footer-inner {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="#" data-page-link="home" aria-label="B.G.U Studios home">
-        <span class="brand-mark">BGU</span>
-        <span>B.G.U STUDIOS<small>BHARAT GAMES UNIVERSE</small></span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <button class="active" data-page-link="home">Home</button>
-        <button data-page-link="about">About</button>
-        <button data-page-link="games">Our Games</button>
-        <button data-page-link="updates">Updates</button>
-        <button data-page-link="social">Community</button>
-        <button class="nav-cta" data-page-link="social">Connect</button>
-      </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    </div>
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-      <button data-page-link="home">Home</button>
-      <button data-page-link="about">About</button>
-      <button data-page-link="games">Our Games</button>
-      <button data-page-link="updates">Updates</button>
-      <button data-page-link="social">Community</button>
+
+<header>
+  <div class="container nav">
+
+    <a class="logo" href="#" data-page="home">
+      <span class="logo-icon">BGU</span>
+      <span>
+        B.G.U STUDIOS
+        <small>BHARAT GAMES UNIVERSE</small>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <button class="active" data-page="home">Home</button>
+      <button data-page="about">About</button>
+      <button data-page="games">Games</button>
+      <button data-page="updates">Updates</button>
+      <button data-page="community">Community</button>
     </nav>
-  </header>
 
-  <main>
-    <section class="page active" id="home">
-      <div class="container">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="eyebrow">Independent game development</span>
-            <h1>We create worlds.<br><span class="gradient-text">You make memories.</span></h1>
-            <p>Welcome to Bharat Games Universe Studios — a creative gaming studio focused on building memorable Roblox experiences, experimenting with ideas and bringing players together.</p>
-            <div class="hero-actions">
-              <button class="btn btn-primary" data-page-link="games">Explore our games <span>↗</span></button>
-              <button class="btn btn-secondary" data-page-link="about">Meet the studio</button>
-            </div>
-          </div>
-          <div class="hero-art" aria-label="B.G.U Studios tricolour emblem">
-            <div class="emblem">BGU</div>
-            <div class="art-caption">BHARAT GAMES UNIVERSE</div>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><strong>CREATIVITY</strong><span>Ideas turned into experiences</span></div>
-          <div class="stat"><strong>ROBLOX</strong><span>Our game development platform</span></div>
-          <div class="stat"><strong>COMMUNITY</strong><span>Built with players in mind</span></div>
+    <button class="menu" id="menuToggle">☰</button>
+
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu">
+    <button data-page="home">Home</button>
+    <button data-page="about">About</button>
+    <button data-page="games">Games</button>
+    <button data-page="updates">Updates</button>
+    <button data-page="community">Community</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+  <div class="container">
+
+    <div class="hero">
+
+      <div>
+        <span class="kicker">Independent Game Development</span>
+
+        <h1>
+          WE CREATE WORLDS.
+          <span class="gradient">YOU MAKE MEMORIES.</span>
+        </h1>
+
+        <p>
+          Welcome to Bharat Games Universe Studios.
+          A creative gaming studio focused on building
+          memorable Roblox experiences and bringing
+          players together.
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" data-page="games">
+            Explore Our Games ↗
+          </button>
+
+          <button class="btn secondary" data-page="about">
+            About The Studio
+          </button>
         </div>
       </div>
-    </section>
 
-    <section class="page" id="about">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Who we are</span>
-          <h2>About <span class="gradient-text">B.G.U Studios</span></h2>
-          <p>A small creative studio with big ideas and a passion for games.</p>
-        </div>
-        <div class="about-copy panel">
-          <p><strong>Bharat Games Universe Studios (B.G.U Studios)</strong> is an independent game-development brand built around creativity, experimentation and the excitement of interactive entertainment. Our goal is to create games that give players something fun to explore, moments worth sharing and reasons to return.</p>
-          <p>Our work mainly focuses on Roblox experiences. We enjoy developing different types of gameplay, designing environments, planning updates and improving the small details that make a game feel complete. From the first idea to testing and polishing, every stage is an opportunity to learn something new and make the experience better.</p>
-          <p>B.G.U Studios believes that a good game is more than just a collection of models and scripts. It needs a clear identity, enjoyable gameplay, thoughtful design and a community that feels welcome. We aim to keep our projects recognisable while continuing to experiment with new mechanics, events and creative concepts.</p>
-          <p>Our development journey is a work in progress. Some projects may take time, features can change during development and plans may evolve as we learn. We value honest progress, useful feedback and the patience of players who support independent creators. Every suggestion can help us spot something we missed or discover a new direction worth exploring.</p>
-          <p>Behind the studio is its owner and creator, <strong>Shaad Spider</strong>, who works on ideas, development, presentation and community activities. The aim is to keep growing step by step, improve the quality of our experiences and build a studio identity that players can recognise.</p>
-          <p>Thank you for visiting B.G.U Studios and being part of the journey. Keep exploring, keep sharing your ideas and stay tuned for what comes next. This is Bharat Games Universe — where imagination meets gameplay.</p>
-        </div>
-        <div class="notice">Development note: projects and release dates may change while features are being built and tested. Follow our official community channels for confirmed announcements.</div>
+      <div class="visual">
+        <div class="emblem">BGU</div>
       </div>
-    </section>
 
-    <section class="page" id="games">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Made with imagination</span>
-          <h2>Our <span class="gradient-text">Games</span></h2>
-          <p>Explore the projects connected with B.G.U Studios. Development status can change as projects progress.</p>
-        </div>
-        <div class="grid-3">
-          <article class="game-card">
-            <div class="game-cover">IRN</div>
-            <div class="game-info">
-              <span class="tag">In development</span>
-              <h3>Indian Rail Network</h3>
-              <p>An Indian railway experience focused on trains, routes, stations and an immersive railway atmosphere.</p>
-              <span class="text-link">Project by B.G.U Studios ↗</span>
-            </div>
-          </article>
-          <article class="game-card">
-            <div class="game-cover green">SAB 2</div>
-            <div class="game-info">
-              <span class="tag">Development project</span>
-              <h3>Steal a Brainrot 2</h3>
-              <p>A Roblox-inspired collection and progression experience with brainrots, events, mutations and more.</p>
-              <span class="text-link">Project by Shaad ↗</span>
-            </div>
-          </article>
-          <article class="game-card">
-            <div class="game-cover blue">SAT</div>
-            <div class="game-info">
-              <span class="tag">Concept / project</span>
-              <h3>Steal a Thing</h3>
-              <p>A creative game concept exploring its own identity, style and gameplay direction.</p>
-              <span class="text-link">More details coming soon</span>
-            </div>
-          </article>
-        </div>
-        <div class="notice">Game titles and descriptions are studio project information. Check the official Roblox experience pages for availability and release status.</div>
-      </div>
-    </section>
-
-    <section class="page" id="updates">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">From the studio</span>
-          <h2>News & <span class="gradient-text">Updates</span></h2>
-          <p>Development notes, announcements and important studio information.</p>
-        </div>
-        <div class="grid-2">
-          <article class="update-card">
-            <div class="update-date">STUDIO ANNOUNCEMENT</div>
-            <h3>Welcome to the B.G.U website</h3>
-            <p>Our official website is a central place to learn about the studio, explore projects and find our community links.</p>
-          </article>
-          <article class="update-card">
-            <div class="update-date">DEVELOPMENT</div>
-            <h3>Projects are evolving</h3>
-            <p>Game features and schedules can change during development. Confirmed updates will be shared through official channels.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="page" id="social">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Stay connected</span>
-          <h2>Join our <span class="gradient-text">Community</span></h2>
-          <p>Follow the creator and join the Discord community for announcements, discussions and project updates.</p>
-        </div>
-        <div class="grid-2">
-          <article class="social-card">
-            <div class="social-icon">▶</div>
-            <h3>YouTube — Shaad Spider</h3>
-            <p>Watch Roblox content, edits, game-related videos and creator updates on the YouTube channel.</p>
-            <a class="btn btn-primary" href="https://youtube.com/@rf_shaadspiderorg1?si=syfD8chmK9f6H2bO" target="_blank" rel="noopener noreferrer">Visit YouTube ↗</a>
-          </article>
-          <article class="social-card">
-            <div class="social-icon">⌘</div>
-            <h3>B.G.U Discord</h3>
-            <p>Join the Discord server to connect with the community and keep up with studio announcements.</p>
-            <a class="btn btn-secondary" href="https://discord.gg/HNRdr6eVS" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
-          </article>
-        </div>
-        <div class="notice">Please use the official links shown here. Be respectful to other community members and follow each platform's rules.</div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <d.</p>
     </div>
-    <div class="card">
-      <div class="card-icon">🌐</div>
-      <h3>Community</h3>
-      <p>Join our community and stay connected with B.G.U.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>CREATIVITY</strong>
+        <span>Ideas turned into experiences</span>
+      </div>
+
+      <div class="stat">
+        <strong>ROBLOX</strong>
+        <span>Our development platform</span>
+      </div>
+
+      <div class="stat">
+        <strong>COMMUNITY</strong>
+        <span>Built with players in mind</span>
+      </div>
     </div>
+
   </div>
 </section>
 
-<!-- ABOUT US -->
+<!-- ABOUT -->
+
 <section class="page" id="about">
-  <div class="section-heading">
-    <small>WHO WE ARE</small>
-    <h2>About B.G.U Studios</h2>
-    <p>Our identity, our vision and our journey.</p>
-  </div>
+  <div class="container">
 
-  <div class="panel">
-    <h3>Bharat Games Universe Studios</h3>
-    <p>
-      B.G.U Studios, also known as Bharat Games Universe Studios,
-      is a gaming development brand focused on Roblox game development
-      and digital gaming content. The studio aims to create interesting
-      projects with unique gameplay concepts and memorable experiences.
-      <br><br>
-      Our vision is to grow as a creative gaming brand, develop original
-      projects and build a community around our games. Every project
-      represents a new opportunity to learn, experiment and improve.
-      <br><br>
-      From railway simulations to fun and entertaining Roblox experiences,
-      B.G.U Studios is always exploring new ideas.
-    </p>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">🎯</div>
-      <h3>Our Mission</h3>
-      <p>Build creative, enjoyable and memorable gaming experiences.</p>
+    <div class="section-head">
+      <span class="kicker">Who We Are</span>
+      <h2>ABOUT <span class="gradient">B.G.U STUDIOS</span></h2>
+      <p>A creative studio with big ideas and a passion for gaming.</p>
     </div>
-    <div class="card">
-      <div class="card-icon">💡</div>
-      <h3>Our Vision</h3>
-      <p>Grow B.G.U into a recognised gaming development brand.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🤝</div>
-      <h3>Our Community</h3>
-      <p>Connect with players, creators and gaming enthusiasts.</p>
-    </div>
-  </div>
-</section>
 
-<!-- ABOUT ME -->
-<section class="page" id="aboutme">
-  <div class="section-heading">
-    <small>THE PERSON BEHIND B.G.U</small>
-    <h2>About Me</h2>
-    <p>Meet Shaad Spider — Founder of B.G.U Studios.</p>
-  </div>
+    <div class="about-box">
 
-  <div class="panel">
-    <h3>Shaad Spider</h3>
-    <div class="bio">
-      Hello! I am Shaad Spider, a Roblox game developer, gaming
-      enthusiast and content creator. Gaming has always been an
-      interesting part of my life, and I enjoy exploring different
-      games, discovering new ideas and learning how games are created.
+      <p>
+        Bharat Games Universe Studios (B.G.U Studios) is an
+        independent game-development brand built around
+        creativity, experimentation and interactive entertainment.
+        Our goal is to create games that give players something
+        exciting to explore and reasons to return.
+      </p>
 
-      <br><br>
+      <p>
+        Our work mainly focuses on Roblox experiences.
+        We enjoy developing gameplay systems, designing
+        environments, planning updates and improving the
+        details that make a game feel complete.
+      </p>
 
-      My journey into game development started with curiosity.
-      I wanted to understand how Roblox games work, how different
-      systems are created and how developers turn simple ideas into
-      complete gaming experiences. That curiosity gradually became
-      a passion for creating my own projects.
+      <p>
+        B.G.U Studios believes that a good game is more than
+        just models and scripts. It needs a clear identity,
+        enjoyable gameplay, thoughtful design and a welcoming
+        community.
+      </p>
 
-      <br><br>
+      <p>
+        Our development journey is a continuous learning process.
+        Features may change, projects may take time and new ideas
+        can shape the direction of our games. We value honest
+        progress and useful feedback from players.
+      </p>
 
-      I am the founder of B.G.U Studios, also known as Bharat Games
-      Universe Studios. Through this brand, I work on different
-      gaming projects and try to bring my ideas to life. I enjoy
-      experimenting with game mechanics, designing environments,
-      planning updates and improving gameplay.
+      <p>
+        Behind the studio is its owner and creator,
+        <strong>Shaad Spider</strong>, who works on ideas,
+        development, presentation and community activities.
+      </p>
 
-      <br><br>
+      <p>
+        Thank you for visiting B.G.U Studios and being part
+        of the journey. This is Bharat Games Universe —
+        where imagination meets gameplay.
+      </p>
 
-      One of my major projects is Indian Rail Network (IRN), a
-      railway-themed Roblox game inspired by Indian Railways.
-      The project focuses on creating an enjoyable railway
-      simulation experience with trains, routes, stations and
-      different railway features.
-
-      <br><br>
-
-      Another project is Steal a Brainrot 2 (SAB2), a Roblox
-      experience inspired by the popular brainrot gaming genre.
-      I enjoy working on its gameplay systems, events, characters,
-      mutations and other features that make the game entertaining.
-
-      <br><br>
-
-      I am also working on Steal a Thing (SAT), another gaming
-      project where I explore different gameplay ideas and
-      development possibilities.
-
-      <br><br>
-
-      Apart from development, I also enjoy creating gaming content
-      and sharing videos through my YouTube channel, Shaad Spider.
-      Content creation gives me another way to express creativity
-      and connect with other gamers.
-
-      <br><br>
-
-      My goal is to keep learning, improving my development skills
-      and building better gaming experiences. I believe every
-      project teaches something new, and every small improvement
-      brings a new opportunity.
-
-      <br><br>
-
-      This is just the beginning of my journey with B.G.U Studios.
-      There are many more ideas to explore, projects to develop
-      and experiences to create.
     </div>
   </div>
 </section>
 
-<!-- SOCIAL MEDIA -->
-<section class="page" id="social">
-  <div class="section-heading">
-    <small>STAY CONNECTED</small>
-    <h2>Social Media</h2>
-    <p>Follow Shaad Spider and join the B.G.U community.</p>
-  </div>
+<!-- GAMES -->
 
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">▶️</div>
-      <h3>YouTube</h3>
-      <p>Gaming videos, Roblox content and updates.</p>
-      <a class="social-link"
-         href="https://youtube.com/@rf_shaadspiderorg1"
-         target="_blank" rel="noopener">
-        Visit YouTube Channel →
-      </a>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">💬</div>
-      <h3>Discord</h3>
-      <p>Join the B.G.U community and stay updated.</p>
-      <a class="social-link"
-         href="https://discord.gg/HNRdr6eVS"
-         target="_blank" rel="noopener">
-        Join Discord Server →
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- GAMING -->
-<section class="page" id="gaming">
-  <div class="section-heading">
-    <small>GAMING WORLD</small>
-    <h2>Gaming</h2>
-    <p>Gaming, creativity and development.</p>
-  </div>
-
-  <div class="panel">
-    <h3>Our Gaming Interests</h3>
-    <p>
-      Gaming is one of the biggest inspirations behind B.G.U Studios.
-      We explore different genres, gameplay systems, simulation
-      experiences and creative concepts. Roblox is an important
-      platform for our development journey because it allows us
-      to experiment with ideas and build interactive experiences.
-    </p>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">🚂</div>
-      <h3>Simulation</h3>
-      <p>Railway and realistic simulation experiences.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🧠</div>
-      <h3>Collecting Games</h3>
-      <p>Characters, collecting systems and fun gameplay.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">⚙️</div>
-      <h3>Development</h3>
-      <p>Building mechanics, interfaces and game systems.</p>
-    </div>
-  </div>
-</section>
-
-<!-- OUR GAMES -->
 <section class="page" id="games">
-  <div class="section-heading">
-    <small>OUR PROJECTS</small>
-    <h2>Our Games</h2>
-    <p>Explore the projects being developed under B.G.U Studios.</p>
-  </div>
+  <div class="container">
 
-  <div class="grid">
-    <div class="card">
-      <div class="card-icon">🚂</div>
-      <h3>Indian Rail Network</h3>
-      <p>
-        An Indian railway-themed Roblox simulation project.
-        Experience railway-inspired gameplay with trains,
-        stations, routes and more.
-      </p>
-      <span class="tag">IRN</span>
+    <div class="section-head">
+      <span class="kicker">Our Projects</span>
+      <h2>OUR <span class="gradient">GAMES</span></h2>
+      <p>Discover the creative projects connected with B.G.U Studios.</p>
     </div>
 
-    <div class="card">
-      <div class="card-icon">🧠</div>
-      <h3>Steal a Brainrot 2</h3>
-      <p>
-        A fun Roblox brainrot-inspired experience featuring
-        characters, mutations, traits, events and gameplay systems.
-      </p>
-      <span class="tag">SAB2</span>
+    <div class="grid3">
+
+      <article class="game">
+        <div class="cover">IRN</div>
+        <div class="game-info">
+          <span class="tag">In Development</span>
+          <h3>Indian Rail Network</h3>
+          <p>
+            An Indian railway experience focused on trains,
+            routes, stations and immersive railway gameplay.
+          </p>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="cover green">SAB 2</div>
+        <div class="game-info">
+          <span class="tag">Development Project</span>
+          <h3>Steal a Brainrot 2</h3>
+          <p>
+            A Roblox-inspired collection and progression
+            experience featuring brainrots, events and mutations.
+          </p>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="cover blue">SAT</div>
+        <div class="game-info">
+          <span class="tag">Concept Project</span>
+          <h3>Steal a Thing</h3>
+          <p>
+            A creative game concept exploring its own
+            identity, style and gameplay direction.
+          </p>
+        </div>
+      </article>
+
     </div>
-
-    <div class="card">
-      <div class="card-icon">🎮</div>
-      <h3>Steal a Thing</h3>
-      <p>
-        A Roblox gaming project exploring entertaining gameplay
-        concepts and creative mechanics.
-      </p>
-      <span class="tag">SAT</span>
-    </div>
   </div>
-</section>
-
-<!-- VIDEOS -->
-<section class="page" id="videos">
-  <div class="section-heading">
-    <small>WATCH OUR CONTENT</small>
-    <h2>Videos & Media</h2>
-    <p>Explore videos, leaks, trailers and gaming content.</p>
-  </div>
-
-  <div class="filters">
-    <button class="filter active" data-filter="All">All</button>
-    <button class="filter" data-filter="Videos">Videos</button>
-    <button class="filter" data-filter="Leaks">Leaks</button>
-    <button class="filter" data-filter="Trailers">Trailers</button>
-  </div>
-
-  <div class="grid" id="videoGrid"></div>
 </section>
 
 <!-- UPDATES -->
+
 <section class="page" id="updates">
-  <div class="section-heading">
-    <small>WHAT'S HAPPENING</small>
-    <h2>Updates & Announcements</h2>
-    <p>Latest news from B.G.U Studios.</p>
-  </div>
+  <div class="container">
 
-  <div class="update-item">
-    <h3>Welcome to B.G.U Studios Website</h3>
-    <p>
-      Our official website is here! Explore our projects,
-      discover our studio and follow our journey.
-    </p>
-  </div>
+    <div class="section-head">
+      <span class="kicker">Studio News</span>
+      <h2>NEWS & <span class="gradient">UPDATES</span></h2>
+      <p>Important announcements and development information.</p>
+    </div>
 
-  <div class="update-item">
-    <h3>More Projects Coming</h3>
-    <p>
-      B.G.U Studios continues working on its gaming projects.
-      Stay connected for future updates and announcements.
-    </p>
-  </div>
+    <div class="grid2">
 
-  <div class="update-item">
-    <h3>Follow Our Social Media</h3>
-    <p>
-      Subscribe to Shaad Spider on YouTube and join our
-      Discord community to stay connected.
-    </p>
+      <article class="update">
+        <div class="date">STUDIO ANNOUNCEMENT</div>
+        <h3>Welcome to B.G.U Studios</h3>
+        <p>
+          Our official website is a central place to explore
+          the studio, discover projects and connect with us.
+        </p>
+      </article>
+
+      <article class="update">
+        <div class="date">DEVELOPMENT</div>
+        <h3>Projects Are Evolving</h3>
+        <p>
+          Development is an ongoing process.
+          Confirmed announcements will be shared
+          through our official community channels.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+
+<section class="page" id="community">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="kicker">Stay Connected</span>
+      <h2>JOIN OUR <span class="gradient">COMMUNITY</span></h2>
+      <p>Follow our creator channels and connect with the community.</p>
+    </div>
+
+    <div class="grid2">
+
+      <article class="card social">
+        <div class="icon">▶</div>
+        <h3>YouTube — Shaad Spider</h3>
+        <p>
+          Follow the channel for Roblox content,
+          edits and gaming updates.
+        </p>
+
+        <a
+          class="btn primary"
+          href="https://youtube.com/@rf_shaadspiderorg1?si=syfD8chmK9f6H2bO"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit YouTube ↗
+        </a>
+      </article>
+
+      <article class="card social">
+        <div class="icon">⌘</div>
+        <h3>B.G.U Discord</h3>
+        <p>
+          Join our Discord server for discussions,
+          announcements and community activities.
+        </p>
+
+        <a
+          class="btn secondary"
+          href="https://discord.gg/HNRdr6eVS"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Join Discord ↗
+        </a>
+      </article>
+
+    </div>
   </div>
 </section>
 
 </main>
 
-<!-- VIDEO PLAYER -->
-<div class="modal" id="videoModal">
-  <div class="modal-box">
-    <button class="close" type="button" onclick="closeVideo()">
-      Close ✕
-    </button>
-    <iframe id="player"
-      title="B.G.U Video Player"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-  </div>
-</div>
+<!-- FOOTER -->
 
 <footer>
-  <div class="footer-logo">
-    <span style="color:#ff9933">B.</span><span style="color:white">G.</span><span style="color:#138808">U</span>
-    STUDIOS
+  <div class="container footer-inner">
+
+    <div>
+      <div class="logo">
+        <span class="logo-icon">BGU</span>
+        <span>
+          B.G.U STUDIOS
+          <small>BHARAT GAMES UNIVERSE</small>
+        </span>
+      </div>
+
+      <p>
+        © <span id="year"></span>
+        B.G.U Studios. All rights reserved.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <button data-page="home">Home</button>
+      <button data-page="about">About</button>
+      <button data-page="games">Games</button>
+      <button data-page="updates">Updates</button>
+      <button data-page="community">Community</button>
+    </div>
+
   </div>
-  <p>Bharat Games Universe Studios</p>
-  <p>Created with creativity, passion and imagination.</p>
-  <p style="margin-top:15px">
-    © 2026 B.G.U Studios. All Rights Reserved.
-  </p>
 </footer>
 
 <script>
-"use strict";
 
 /* PAGE NAVIGATION */
 
-function showPage(id) {
-  const target = document.getElementById(id);
+const pages = document.querySelectorAll(".page");
 
-  if (!target || !target.classList.contains("page")) {
-    return;
-  }
+const pageButtons = document.querySelectorAll("[data-page]");
 
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
+const mobileMenu = document.getElementById("mobileMenu");
+
+const menuToggle = document.getElementById("menuToggle");
+
+
+function showPage(pageName) {
+
+  const target = document.getElementById(pageName);
+
+  if (!target) return;
+
+  pages.forEach(page => {
+
+    page.classList.toggle(
+      "active",
+      page.id === pageName
+    );
+
   });
 
-  document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    showPage(tab.dataset.page);
-  });
-});
+  document.querySelectorAll(
+    ".nav-links [data-page]"
+  ).forEach(button => {
 
+    button.classList.toggle(
+      "active",
+      button.dataset.page === pageName
+    );
 
-/* VIDEO DATA */
-const videoItems = [
-];
-
-
-/* DISPLAY VIDEOS */
-function renderVideos(filter = "All") {
-  const grid = document.getElementById("videoGrid");
-
-  const items = videoItems.filter(video => {
-    return filter === "All" || video.type === filter;
   });
 
-  grid.innerHTML = "";
+  mobileMenu.classList.remove("open");
 
-  if (items.length === 0) {
-    grid.innerHTML = `
-      <div class="empty">
-        No content published here yet.
-        <br>
-        Check back for new B.G.U uploads!
-      </div>
-    `;
-    return;
-  }
+  menuToggle.textContent = "☰";
 
-  items.forEach(video => {
-    const card = document.createElement("div");
-    card.className = "card video-card";
-
-    const img = document.createElement("img");
-    img.className = "video-thumb";
-    img.src = "https://img.youtube.com/vi/" +
-      encodeURIComponent(video.id) + "/hqdefault.jpg";
-    img.alt = "Video thumbnail";
-
-    const info = document.createElement("div");
-    info.className = "video-info";
-
-    const tag = document.createElement("div");
-    tag.className = "card-tag";
-    tag.textContent = video.type;
-
-    const title = document.createElement("h3");
-    title.textContent = video.title;
-
-    info.append(tag, title);
-    card.append(img, info);
-
-    card.addEventListener("click", () => {
-      playVideo(video.id);
-    });
-
-    grid.appendChild(card);
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
   });
+
 }
 
 
-/* VIDEO FILTERS */
-document.querySelectorAll(".filter").forEach(button => {
+/* NAVIGATION BUTTONS */
+
+pageButtons.forEach(button => {
+
   button.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(btn => {
-      btn.classList.remove("active");
-    });
 
-    button.classList.add("active");
-    renderVideos(button.dataset.filter);
+    showPage(button.dataset.page);
+
   });
+
 });
 
 
-/* VIDEO PLAYER */
-function playVideo(id) {
-  document.getElementById("player").src =
-    "https://www.youtube-nocookie.com/embed/" +
-    encodeURIComponent(id) + "?autoplay=1";
+/* MOBILE MENU */
 
-  document.getElementById("videoModal").classList.add("open");
+menuToggle.addEventListener("click", () => {
+
+  mobileMenu.classList.toggle("open");
+
+  menuToggle.textContent =
+    mobileMenu.classList.contains("open")
+      ? "✕"
+      : "☰";
+
+});
+
+
+/* FOOTER YEAR */
+
+const year = document.getElementById("year");
+
+if (year) {
+
+  year.textContent = new Date().getFullYear();
+
 }
 
-function closeVideo() {
-  document.getElementById("videoModal").classList.remove("open");
-  document.getElementById("player").src = "";
-}
 
-document.getElementById("videoModal").addEventListener("click", event => {
-  if (event.target.id === "videoModal") {
-    closeVideo();
-  }
-});
+/* INITIALIZE */
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeVideo();
-  }
-});
-
-
-/* INITIALISE WEBSITE */
-renderVideos();
+console.log("B.G.U Studios website loaded successfully!");
 
 </script>
 
 </body>
-</html>
+  </html>
+  
