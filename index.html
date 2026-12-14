@@ -1,217 +1,349 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>Bharat Games Universe</title>
+<meta name="theme-color" content="#0b0d10">
+<title>B.G.U Studios | Bharat Games Universe</title>
 
 <style>
 :root {
-  --saffron: #ff9933;
-  --green: #138808;
-  --blue: #164477;
-  --bg: #101010;
-  --panel: #1a1a1a;
-  --text: #ffffff;
-  --muted: #b8b8b8;
+  --orange:#ff9933;
+  --green:#138808;
+  --blue:#234f85;
+  --bg:#0b0d10;
+  --panel:#15191f;
+  --line:#292f37;
+  --muted:#aab1bc;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  background:var(--bg);
+  color:white;
+  font-family:Arial,sans-serif;
+  line-height:1.65;
 }
-.tricolor {
-  height: 4px;
-  background: linear-gradient(90deg,
-    var(--saffron) 0 33.33%,
-    white 33.33% 66.66%,
-    var(--green) 66.66%);
+button,a {font:inherit}
+a {color:inherit;text-decoration:none}
+.topline {
+  height:4px;
+  background:linear-gradient(90deg,var(--orange),white,var(--green));
 }
 header {
-  padding: 22px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #303030;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#101317f5;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(15px);
 }
-.brand {
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 1px;
+.header-inner {
+  max-width:1150px;
+  margin:auto;
+  padding:16px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-.brand span { color: var(--saffron); }
-.header-tag {
-  color: var(--muted);
-  font-size: 11px;
+.logo {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span {color:var(--orange)}
+.status {
+  color:#a5d9a0;
+  font-size:11px;
+  letter-spacing:1px;
 }
 .hero {
-  text-align: center;
-  padding: 85px 20px 65px;
+  padding:90px 20px 85px;
+  text-align:center;
   background:
-    radial-gradient(ellipse at top, #3b2716 0%, #101010 65%);
+    radial-gradient(ellipse at 15% 0%,#ff993322,transparent 45%),
+    radial-gradient(ellipse at 85% 100%,#13880820,transparent 45%);
 }
-.eyebrow {
-  color: var(--saffron);
-  font-size: 12px;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
+.kicker {
+  color:var(--orange);
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:bold;
 }
 .hero h1 {
-  font-size: clamp(36px, 8vw, 68px);
-  font-weight: 900;
-  line-height: 1.1;
+  font-size:clamp(39px,8vw,78px);
+  line-height:1.12;
+  margin:22px 0;
+  font-weight:900;
 }
-.hero h1 span {
-  background: linear-gradient(90deg,
-    var(--saffron), white, var(--green));
-  -webkit-background-clip: text;
-  color: transparent;
+.gradient {
+  background:linear-gradient(90deg,var(--orange),white,var(--green));
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
 }
 .hero p {
-  color: var(--muted);
-  max-width: 620px;
-  margin: 20px auto 0;
-  line-height: 1.8;
-  font-size: 15px;
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+  font-size:16px;
 }
+.hero-buttons {
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.btn {
+  padding:12px 22px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.btn.primary {
+  background:var(--orange);
+  color:#111;
+  border-color:var(--orange);
+}
+.btn:hover,.social-button:hover {transform:translateY(-2px)}
 .intro {
-  max-width: 850px;
-  margin: auto;
-  padding: 45px 22px;
-  text-align: center;
+  max-width:850px;
+  padding:55px 22px;
+  margin:auto;
+  text-align:center;
 }
-.intro h2 { margin-bottom: 14px; }
-.intro p {
-  color: var(--muted);
-  line-height: 1.8;
+.intro h2 {font-size:29px;margin-bottom:13px}
+.intro p {color:var(--muted)}
+.navigation {
+  position:sticky;
+  top:58px;
+  z-index:15;
+  background:#14181df5;
+  border-block:1px solid var(--line);
 }
-.section-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 18px 12px;
-  background: #171717;
-  border-top: 1px solid #292929;
-  border-bottom: 1px solid #292929;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+.nav-inner {
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  padding:13px 10px;
 }
 .tab {
-  border: 1px solid #383838;
-  background: transparent;
-  color: white;
-  padding: 11px 17px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: 600;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:7px;
+  padding:10px 14px;
+  color:#cbd0d8;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:13px;
 }
-.tab:hover, .tab.active {
-  background: var(--saffron);
-  border-color: var(--saffron);
-  color: #111;
+.tab:hover,.tab.active {
+  background:var(--orange);
+  color:#111;
 }
 main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 45px 20px 70px;
-  min-height: 370px;
+  max-width:1100px;
+  min-height:450px;
+  margin:auto;
+  padding:55px 20px 75px;
 }
-.page { display: none; animation: appear .3s ease; }
-.page.active { display: block; }
-@keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+.page {display:none}
+.page.active {display:block;animation:fade .3s ease}
+@keyframes fade {
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
 }
-.page-title {
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-.page-desc {
-  color: var(--muted);
-  line-height: 1.8;
-  margin-bottom: 28px;
-}
+.heading {font-size:34px;margin-bottom:8px}
+.description {color:var(--muted);margin-bottom:30px}
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
 }
 .card {
-  background: var(--panel);
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 24px;
-  transition: .25s;
+  background:linear-gradient(145deg,#1a2028,#111419);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:24px;
+  transition:.25s;
 }
 .card:hover {
-  transform: translateY(-5px);
-  border-color: var(--saffron);
+  transform:translateY(-5px);
+  border-color:var(--orange);
 }
-.card h3 { margin-bottom: 12px; }
-.card p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
+.card h3 {font-size:19px;margin-bottom:9px}
+.card p {color:var(--muted);font-size:14px}
+.card-tag {
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--orange);
+  margin-bottom:12px;
+  font-weight:bold;
 }
-.card .tag {
-  color: var(--saffron);
-  font-size: 11px;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
+.owner {
+  border-left:3px solid var(--orange);
+  margin-top:25px;
 }
-.social-link {
-  display: inline-block;
-  color: white;
-  text-decoration: none;
-  padding: 12px 18px;
-  border: 1px solid #444;
-  border-radius: 7px;
-  margin: 5px;
+.profile {
+  background:linear-gradient(135deg,#1b222c,#111419);
+  border:1px solid #353d49;
+  padding:30px;
+  border-radius:14px;
+  margin-bottom:25px;
 }
-.social-link:hover {
-  background: var(--green);
-  border-color: var(--green);
+.profile h2 {
+  font-size:32px;
+  margin:8px 0;
+}
+.profile p {color:var(--muted)}
+.bio {
+  color:#d0d5dc;
+  line-height:1.95;
+  font-size:15px;
+  text-align:justify;
+}
+.socials {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.social-button {
+  display:inline-flex;
+  padding:13px 20px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel);
+  font-weight:bold;
+  transition:.2s;
+}
+.social-button:hover {border-color:var(--green)}
+.filter-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:24px;
+}
+.filter {
+  padding:10px 17px;
+  border-radius:30px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:white;
+  cursor:pointer;
+}
+.filter.active {
+  background:var(--orange);
+  color:#111;
+  border-color:var(--orange);
+}
+.video-card {cursor:pointer;overflow:hidden}
+.video-thumb {
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  background:#252b34;
+  border-radius:8px;
+  margin-bottom:14px;
+}
+.empty {
+  border:1px dashed #424b56;
+  border-radius:12px;
+  padding:35px 20px;
+  color:var(--muted);
+  text-align:center;
+  grid-column:1/-1;
+}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#000e;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+.modal.open {display:flex}
+.modal-box {
+  background:#15191f;
+  padding:14px;
+  border-radius:12px;
+  width:min(850px,100%);
+}
+.modal iframe {
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:8px;
+}
+.close {
+  display:block;
+  margin:0 0 10px auto;
+  padding:7px 14px;
+  background:var(--orange);
+  border:0;
+  border-radius:6px;
+  cursor:pointer;
 }
 footer {
-  text-align: center;
-  padding: 30px 15px;
-  border-top: 1px solid #333;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 2;
+  text-align:center;
+  padding:35px 18px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:13px;
 }
-footer span { color: var(--saffron); }
+footer strong {color:var(--orange)}
 @media(max-width:600px) {
-  header { padding: 18px; }
-  .header-tag { display: none; }
-  .hero { padding: 65px 17px 45px; }
-  .tab { padding: 10px 12px; font-size: 12px; }
-  main { padding: 35px 16px 55px; }
+  .header-inner {padding:13px}
+  .logo {font-size:18px}
+  .status {font-size:9px}
+  .hero {padding:65px 18px}
+  .hero p {font-size:14px}
+  .navigation {top:52px}
+  .nav-inner {gap:5px;padding:9px 6px}
+  .tab {padding:9px 10px;font-size:12px}
+  main {padding:38px 16px 60px}
+  .heading {font-size:29px}
+  .profile {padding:21px}
 }
 </style>
 </head>
 
 <body>
-<div class="tricolor"></div>
+
+<div class="topline"></div>
 
 <header>
-  <div class="brand">B.G.U <span>STUDIOS</span></div>
-  <div class="header-tag">BHARAT GAMES UNIVERSE</div>
+  <div class="header-inner">
+    <div class="logo">B.G.U <span>STUDIOS</span></div>
+    <div class="status">● OFFICIAL WEBSITE</div>
+  </div>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">BHARAT GAMES UNIVERSE</div>
-  <h1>WELCOME TO<br><span>B.G.U STUDIOS</span></h1>
+  <div class="kicker">BHARAT GAMES UNIVERSE</div>
+  <h1>ENTER THE<br><span class="gradient">B.G.U UNIVERSE.</span></h1>
   <p>
-    Where creativity meets gaming.
-    Discover our universe of games, digital projects,
-    entertainment and community.
+    Gaming, creativity and innovation.
+    Discover our projects, explore our gaming universe
+    and stay connected with our community.
   </p>
+  <div class="hero-buttons">
+    <button class="btn primary" onclick="showPage('games')">
+      Explore Games →
+    </button>
+    <button class="btn" onclick="showPage('aboutme')">
+      Meet The Founder
+    </button>
+  </div>
 </section>
 
 <section class="intro">
@@ -220,154 +352,448 @@ footer span { color: var(--saffron); }
     Bharat Games Universe is a creative gaming brand
     focused on developing exciting experiences,
     exploring new ideas and bringing gaming communities
-    together. Explore our projects and discover our universe.
+    together. We aim to make every project part of
+    something bigger.
   </p>
 </section>
 
-<nav class="section-nav">
-  <button class="tab active" data-page="home">Home</button>
-  <button class="tab" data-page="about">About Us</button>
-  <button class="tab" data-page="social">Social Media</button>
-  <button class="tab" data-page="gaming">Gaming</button>
-  <button class="tab" data-page="games">Our Games</button>
-  <button class="tab" data-page="updates">Updates</button>
+<nav class="navigation">
+  <div class="nav-inner">
+    <button class="tab active" data-page="home">Home</button>
+    <button class="tab" data-page="about">About Us</button>
+    <button class="tab" data-page="aboutme">About Me</button>
+    <button class="tab" data-page="social">Social Media</button>
+    <button class="tab" data-page="gaming">Gaming</button>
+    <button class="tab" data-page="games">Our Games</button>
+    <button class="tab" data-page="videos">Videos</button>
+    <button class="tab" data-page="updates">Updates</button>
+  </div>
 </nav>
 
 <main>
 
+<!-- HOME -->
+
 <section class="page active" id="home">
-  <h2 class="page-title">Explore Our Universe</h2>
-  <p class="page-desc">
-    Welcome to the official online home of Bharat Games Universe.
-    Explore our studio, gaming projects and latest news.
+  <div class="card-tag">WELCOME TO OUR UNIVERSE</div>
+  <h2 class="heading">Explore B.G.U Studios</h2>
+  <p class="description">
+    Your destination for gaming projects, creative content
+    and community updates.
   </p>
   <div class="cards">
     <div class="card">
-      <div class="tag">01 / STUDIO</div>
-      <h3>About B.G.U</h3>
-      <p>Discover our identity, vision and creative journey.</p>
+      <div class="card-tag">OUR IDENTITY</div>
+      <h3>About Our Studio</h3>
+      <p>Discover our people, vision and creative journey.</p>
     </div>
     <div class="card">
-      <div class="tag">02 / COMMUNITY</div>
-      <h3>Social Media</h3>
-      <p>Explore our online presence and creator content.</p>
+      <div class="card-tag">OUR PROJECTS</div>
+      <h3>Gaming Universe</h3>
+      <p>Explore IRN, SAB and SAT.</p>
     </div>
     <div class="card">
-      <div class="tag">03 / PROJECTS</div>
-      <h3>Our Games</h3>
-      <p>Discover IRN, SAB and SAT.</p>
+      <div class="card-tag">MEDIA CENTER</div>
+      <h3>Videos & Trailers</h3>
+      <p>Watch gameplay, previews, leaks and trailers.</p>
     </div>
   </div>
 </section>
+
+<!-- ABOUT STUDIO -->
 
 <section class="page" id="about">
-  <h2 class="page-title">About Us</h2>
-  <p class="page-desc">
+  <div class="card-tag">WHO WE ARE</div>
+  <h2 class="heading">About B.G.U Studios</h2>
+  <p class="description">
     B.G.U stands for Bharat Games Universe.
-    We are building a creative space around gaming,
-    digital entertainment and community.
+    We are a gaming and creative brand working on
+    exciting projects and digital experiences.
   </p>
-  <div class="card">
-    <h3>Our Vision</h3>
-    <p>To create memorable gaming experiences,
-    develop innovative projects and grow our universe.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Our Vision</h3>
+      <p>To build exciting gaming experiences and grow
+      a creative community.</p>
+    </div>
+    <div class="card">
+      <h3>Our Mission</h3>
+      <p>To keep exploring new ideas and developing
+      projects with creativity and dedication.</p>
+    </div>
+  </div>
+  <div class="card owner">
+    <div class="card-tag">FOUNDER & OWNER</div>
+    <h2>Shaad Spider</h2>
+    <p>Founder and Owner of Bharat Games Universe.</p>
   </div>
 </section>
+
+<!-- ABOUT ME: FOUNDER PROFILE -->
+
+<section class="page" id="aboutme">
+  <div class="card-tag">MEET THE PERSON BEHIND B.G.U</div>
+  <h2 class="heading">About Me</h2>
+  <p class="description">
+    The creator, founder and owner of Bharat Games Universe.
+  </p>
+
+  <div class="profile">
+    <div class="card-tag">FOUNDER & OWNER</div>
+    <h2>Shaad Spider</h2>
+    <p>Roblox Developer • Gaming Creator • Entrepreneurial Creator</p>
+  </div>
+
+  <div class="bio">
+    <p>
+      Hello everyone! I am Shaad Spider, a gaming enthusiast,
+      Roblox developer, content creator and the founder of
+      Bharat Games Universe, also known as B.G.U Studios.
+      I enjoy exploring the world of gaming, experimenting
+      with creative ideas and turning concepts into projects.
+      My journey is driven by curiosity, imagination and the
+      excitement of building something of my own.
+    </p>
+    <br>
+    <p>
+      My main interest is game development, especially creating
+      experiences on Roblox. I enjoy planning gameplay systems,
+      designing interfaces, thinking about new features and
+      working on different parts of a game. I believe that a
+      great game is not only about graphics; it is also about
+      creativity, gameplay, performance and the experience
+      players have while playing.
+    </p>
+    <br>
+    <p>
+      I am working on several gaming projects under the B.G.U
+      identity. One of them is Indian Rail Network (IRN), an
+      Indian railway simulation project inspired by the railway
+      experience in India. Another project is Steal a Brainrot 2
+      (SAB2), a Roblox game inspired by the brainrot gaming
+      genre. I am also developing Steal a Thing (SAT), another
+      creative gaming project. Each project represents a
+      different idea and gives me an opportunity to learn
+      something new about development.
+    </p>
+    <br>
+    <p>
+      Apart from development, I am interested in content
+      creation. Through my YouTube identity, Shaad Spider,
+      I want to share gaming videos, edits, entertainment and
+      updates with viewers. I enjoy building an online presence
+      and connecting gaming projects with a wider community.
+      I also value community feedback because suggestions and
+      discussions can help improve future ideas.
+    </p>
+    <br>
+    <p>
+      B.G.U Studios is an important part of my creative journey.
+      I want it to become a place where different gaming ideas,
+      projects and communities can come together. My goal is
+      to keep learning, improving my skills, developing new
+      experiences and creating a recognisable identity for
+      Bharat Games Universe.
+    </p>
+    <br>
+    <p>
+      I know that building games and growing a studio takes
+      patience, dedication and continuous improvement.
+      Every project is a learning experience, and I believe
+      progress comes from trying, experimenting and improving
+      step by step.
+    </p>
+    <br>
+    <p>
+      Thank you for visiting my website and supporting the
+      journey of B.G.U Studios. This is only the beginning.
+      Welcome to Bharat Games Universe!
+    </p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <div class="card-tag">CONNECT WITH ME</div>
+    <h3>Shaad Spider</h3>
+    <p>Follow my gaming and creator journey.</p>
+    <br>
+    <a class="social-button"
+       href="https://youtube.com/@rf_shaadspiderorg1"
+       target="_blank" rel="noopener noreferrer">
+       ▶ My YouTube Channel
+    </a>
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
 
 <section class="page" id="social">
-  <h2 class="page-title">Social Media</h2>
-  <p class="page-desc">
-    Follow our journey and stay connected with B.G.U.
-    Official social media links will be added here.
+  <div class="card-tag">STAY CONNECTED</div>
+  <h2 class="heading">Social Media</h2>
+  <p class="description">
+    Follow Shaad Spider and join the B.G.U community.
+    Stay connected with our content and announcements.
   </p>
+
   <div class="cards">
     <div class="card">
+      <div class="card-tag">VIDEO PLATFORM</div>
       <h3>YouTube</h3>
-      <p>Videos, gaming content and updates.</p>
-      <a class="social-link" href="#" target="_blank">Visit Channel</a>
+      <p>Gaming videos, edits, project content and more.</p>
+      <br>
+      <a class="social-button"
+         href="https://youtube.com/@rf_shaadspiderorg1"
+         target="_blank" rel="noopener noreferrer">
+         ▶ Visit Channel
+      </a>
     </div>
+
     <div class="card">
+      <div class="card-tag">COMMUNITY</div>
       <h3>Discord</h3>
-      <p>Community, announcements and discussions.</p>
-      <a class="social-link" href="#" target="_blank">Join Server</a>
+      <p>Join the B.G.U community for announcements,
+      discussions and gaming updates.</p>
+      <br>
+      <a class="social-button"
+         href="https://discord.gg/HNRdr6eVS"
+         target="_blank" rel="noopener noreferrer">
+         ◈ Join Server
+      </a>
     </div>
   </div>
 </section>
+
+<!-- GAMING -->
 
 <section class="page" id="gaming">
-  <h2 class="page-title">Gaming</h2>
-  <p class="page-desc">
+  <div class="card-tag">GAMING DIVISION</div>
+  <h2 class="heading">Gaming</h2>
+  <p class="description">
     Explore our gaming development journey,
-    projects and gaming-related content.
-  </p>
-  <div class="card">
-    <h3>Our Gaming Universe</h3>
-    <p>From railway simulation to creative Roblox
-    experiences, discover what we are developing.</p>
-  </div>
-</section>
-
-<section class="page" id="games">
-  <h2 class="page-title">Our Games</h2>
-  <p class="page-desc">
-    Meet the gaming projects of Bharat Games Universe.
+    creative ideas and projects.
   </p>
   <div class="cards">
     <div class="card">
-      <div class="tag">RAILWAY SIMULATION</div>
-      <h3>IRN</h3>
-      <p>Indian Rail Network — an Indian railway
-      simulation project.</p>
+      <h3>Game Development</h3>
+      <p>Our journey of building and improving games.</p>
     </div>
     <div class="card">
-      <div class="tag">ROBLOX GAME</div>
-      <h3>SAB</h3>
-      <p>Steal a Brainrot 2 — a Roblox gaming project.</p>
+      <h3>Roblox Development</h3>
+      <p>Creative Roblox projects, gameplay systems
+      and development experiments.</p>
     </div>
     <div class="card">
-      <div class="tag">ROBLOX GAME</div>
-      <h3>SAT</h3>
-      <p>Steal a Thing — a Roblox gaming project.</p>
+      <h3>Gaming Community</h3>
+      <p>Gaming experiences, events and announcements.</p>
     </div>
   </div>
 </section>
 
+<!-- OUR GAMES -->
+
+<section class="page" id="games">
+  <div class="card-tag">OUR PROJECT PORTFOLIO</div>
+  <h2 class="heading">Our Games</h2>
+  <p class="description">
+    Discover the projects in the B.G.U universe.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-tag">RAILWAY SIMULATION</div>
+      <h3>IRN</h3>
+      <p>Indian Rail Network — an Indian railway
+      simulation project focused on railway experiences.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">ROBLOX PROJECT</div>
+      <h3>SAB</h3>
+      <p>Steal a Brainrot 2 — a Roblox gaming project
+      featuring creative gameplay and updates.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">ROBLOX PROJECT</div>
+      <h3>SAT</h3>
+      <p>Steal a Thing — a Roblox gaming project
+      developed under B.G.U.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS / LEAKS / TRAILERS -->
+
+<section class="page" id="videos">
+  <div class="card-tag">B.G.U MEDIA CENTER</div>
+  <h2 class="heading">Videos & Media</h2>
+  <p class="description">
+    Watch our content, discover upcoming projects
+    and explore development previews.
+  </p>
+
+  <div class="filter-row">
+    <button class="filter active" data-filter="All">All</button>
+    <button class="filter" data-filter="Videos">Videos</button>
+    <button class="filter" data-filter="Leaks">Leaks</button>
+    <button class="filter" data-filter="Trailers">Trailers</button>
+  </div>
+
+  <div class="cards" id="videoGrid"></div>
+</section>
+
+<!-- UPDATES -->
+
 <section class="page" id="updates">
-  <h2 class="page-title">Latest Updates</h2>
-  <p class="page-desc">
-    Stay tuned for upcoming announcements,
-    development news and project updates.
+  <div class="card-tag">STAY INFORMED</div>
+  <h2 class="heading">Latest Updates</h2>
+  <p class="description">
+    Announcements and development news from B.G.U Studios.
   </p>
   <div class="card">
-    <div class="tag">COMING SOON</div>
+    <div class="card-tag">MORE COMING SOON</div>
     <h3>More Updates Ahead</h3>
-    <p>New announcements will be published here.</p>
+    <p>New announcements and project updates
+    will appear here.</p>
   </div>
 </section>
 
 </main>
 
+<!-- VIDEO PLAYER -->
+
+<div class="modal" id="videoModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeVideo()">Close ✕</button>
+    <iframe id="player"
+      allowfullscreen
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      title="B.G.U video player">
+    </iframe>
+  </div>
+</div>
+
 <footer>
-  <div><span>B.G.U STUDIOS</span> — Bharat Games Universe</div>
-  <div>Gaming • Creativity • Community</div>
-  <div>© 2026 Bharat Games Universe. All rights reserved.</div>
+  <strong>B.G.U STUDIOS</strong><br>
+  Bharat Games Universe<br>
+  Gaming • Creativity • Community<br>
+  Founded by Shaad Spider<br><br>
+  © 2026 Bharat Games Universe. All rights reserved.
 </footer>
 
 <script>
-const tabs = document.querySelectorAll(".tab");
-const pages = document.querySelectorAll(".page");
 
-tabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    const target = tab.dataset.page;
+// =================================
+// WEBSITE NAVIGATION
+// =================================
 
-    tabs.forEach(t => t.classList.remove("active"));
-    pages.forEach(p => p.classList.remove("active"));
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active"));
 
-    tab.classList.add("active");
-    document.getElementById(target).classList.add("active");
+  document.querySelectorAll(".tab").forEach(t =>
+    t.classList.remove("active"));
+
+  document.getElementById(id).classList.add("active");
+
+  const tab = document.querySelector(
+    '.tab[data-page="' + id + '"]'
+  );
+
+  if(tab) tab.classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () =>
+    showPage(tab.dataset.page));
+});
+
+// =================================
+// VIDEO DATABASE
+// ADD YOUR VIDEOS BELOW
+// =================================
+
+const videoItems = [
+
+  // EXAMPLE:
+  // {
+  //   title:"SAB Christmas Trailer",
+  //   type:"Trailers",
+  //   id:"YOUR_YOUTUBE_VIDEO_ID"
+  // },
+
+  // {
+  //   title:"New SAB Gameplay",
+  //   type:"Videos",
+  //   id:"YOUR_YOUTUBE_VIDEO_ID"
+  // },
+
+  // {
+  //   title:"Upcoming Game Leak",
+  //   type:"Leaks",
+  //   id:"YOUR_YOUTUBE_VIDEO_ID"
+  // }
+
+];
+
+// =================================
+// DISPLAY VIDEOS
+// =================================
+
+function renderVideos(filter="All") {
+  const grid = document.getElementById("videoGrid");
+
+  const items = videoItems.filter(v =>
+    filter === "All" || v.type === filter
+  );
+
+  if(items.length === 0) {
+    grid.innerHTML =
+      '<div class="empty">No content published here yet.<br>Check back for new B.G.U uploads!</div>';
+    return;
+  }
+
+  grid.innerHTML = items.map(v => `
+    <div class="card video-card"
+      onclick="playVideo('${encodeURIComponent(v.id)}')">
+      <img class="video-thumb"
+        src="https://img.youtube.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg"
+        alt="Video thumbnail">
+      <div class="card-tag">${v.type}</div>
+      <h3>${v.title}</h3>
+      <p>▶ Watch video</p>
+    </div>
+  `).join("");
+}
+
+// =================================
+// VIDEO FILTERS
+// =================================
+
+document.querySelectorAll(".filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b =>
+      b.classList.remove("active"));
+
+    btn.classList.add("active");
+    renderVideos(btn.dataset.filter);
   });
 });
-</script>
-</body>
-  </html>
+
+// =================================
+// VIDEO PLAYER
+// =================================
+
+function playVideo(id) {
+  const safeId = decodeURIComponent(id);
+
+  document.getElementById("player").src =
+    "https://www.youtube-nocookie.com/embed/" +
+    encodeURIComponent(safeId);
+
+  document.getElementById("videoModal").classList.add("open");
+}
+
+function closeVideo() {
+  document.getElementBy
